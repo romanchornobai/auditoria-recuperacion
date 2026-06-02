@@ -1,0 +1,20 @@
+PREGUNTA 1
+
+En sql la relacion entre CentroForense y MuestraForense funciona utilizando una clave foránea (FK_CENTRO_ID) en la 
+tabla MUESTRAS_FORENSES, que hace referencia a la clave primaria id de la tabla CENTROS_FORENSES. En java se implementa en
+los beans, en el bean MuestraForense añadiremos la instancia de la entidad CentroForense como atributo, de esta manera
+podemos acceder a un Centro sin necesidad de realizar consultas no necesarias, porque se guardaran como objetos en la memoria.
+
+PREGUNTA 2
+
+Utilizamos el objeto CentroForense por el mismo motivo de antes, para mantener la orientación a objetos y permitir
+la navegación completa entre entidades relacionadas sin realizar consultas adicionales.Si solo guardáramos el centroId,
+no podremos acceder a las propiedades del centro desde el objeto muestra, obligando a 
+realizar consultas constantes a la base de datos para recuperar la información necesaria.
+
+
+PREGUNTA 3
+
+La principal ventaja es la seguridad frente a ataques de inyección SQL, ya que los parámetros se tratan como datos y no como parte de la estructura 
+ejecutable de la sentencia. Además, mejora el rendimiento en entornos de alta concurrencia gracias a la precompilación de la consulta en el motor de base de 
+datos, optimizando su reutilización.
